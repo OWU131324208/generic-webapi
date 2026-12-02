@@ -1,44 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アプリ一覧</title>
-    <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #333; }
-        h1 { font-size: 1.4rem; }
-        ul { list-style: none; padding: 0; }
-        li { padding: 12px 0; border-bottom: 1px solid #eee; }
-        a { font-size: 1.1rem; text-decoration: none; color: #0366d6; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="理不尽なお客様のクレームに、店員として自由に対応するAI会話ゲーム。">
+  <title>理不尽客対応窓口</title>
+  <link rel="stylesheet" href="customer-service.css">
+  <script src="customer-service.js" defer></script>
 </head>
 <body>
-    <h1>アプリ一覧</h1>
-    <ul id="appList"></ul>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="理不尽客対応窓口 ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M5 13.5 7.2 6h17.6l2.2 7.5"/><path d="M4.5 13.5h23v13h-23z"/><path d="M4.5 13.5c0 2.1 1.4 3.7 3.4 3.7s3.4-1.6 3.4-3.7c0 2.1 1.4 3.7 3.4 3.7s3.4-1.6 3.4-3.7c0 2.1 1.4 3.7 3.4 3.7s3.4-1.6 3.4-3.7"/><path d="M11 26.5v-6h6v6m5-8h2.5"/></svg>
+        </span>
+        <span class="brand-copy"><strong>理不尽客対応窓口</strong><small>FRONT DESK · CUSTOMER CARE</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="connection-indicator"><i></i><span id="connectionLabel">サーバー接続確認中</span></span>
+      </div>
+    </header>
 
-    <script>
-        // サーバーから .html ファイルの一覧を取得してリンクを表示する
-        async function loadPages() {
-            const response = await fetch('/api/pages');
-            const files = await response.json();
+    <main>
+      <section class="intro" aria-labelledby="pageTitle">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 接客ロールプレイ <span class="eyebrow-dot">·</span> EPISODE <span id="episodeNumber">01</span></p>
+          <h1 id="pageTitle"><em>理不尽客対応窓口</em></h1>
+          <p class="intro-description">理不尽なお客様のクレームに、あなたらしい接客で向き合おう。<br class="desktop-break">謝罪、共感、代案、ときには丁寧な線引きも。正解はひとつではありません。</p>
+        </div>
+        <div class="intro-aside">
+          <div class="round-limit"><span class="round-limit-number">5</span><span>ラリー以内に<br>納得を目指そう</span></div>
+          <span class="intro-note"><span aria-hidden="true">✳</span> 要求をすべて受け入れる必要はありません</span>
+        </div>
+      </section>
 
-            const list = document.getElementById('appList');
-            if (files.length === 0) {
-                list.innerHTML = '<li>public/ に .html ファイルがありません。</li>';
-                return;
-            }
+      <section class="game-card" aria-label="接客ゲーム">
+        <div class="game-toolbar">
+          <div class="case-label"><span class="case-icon" aria-hidden="true">✳</span><span id="caseLabel">本日の対応記録</span><span class="case-divider"></span><span class="case-round" id="roundLabel">待機中</span></div>
+          <div class="satisfaction" aria-live="polite">
+            <span class="satisfaction-label">お客様の納得度</span>
+            <div class="meter" role="progressbar" aria-label="お客様の納得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="satisfactionMeter"><span id="satisfactionFill"></span></div>
+            <span class="satisfaction-value" id="satisfactionValue">—</span>
+          </div>
+        </div>
 
-            files.forEach(name => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = name;
-                a.textContent = name;
-                li.appendChild(a);
-                list.appendChild(li);
-            });
-        }
+        <div class="game-layout">
+          <section class="conversation" aria-label="お客様との会話">
+            <div class="conversation-heading">
+              <div class="conversation-customer">
+                <div class="tiny-avatar" id="headerAvatar" aria-hidden="true">?</div>
+                <div><strong id="headerName">お客様</strong><span id="headerCaption">あなたの対応を待っています</span></div>
+              </div>
+              <span class="live-label"><i></i> LIVE SESSION</span>
+            </div>
 
-        loadPages();
-    </script>
+            <div class="conversation-log" id="conversationLog" aria-live="polite" aria-relevant="additions text">
+              <div class="welcome-state" id="welcomeState">
+                <div class="welcome-illustration" aria-hidden="true">
+                  <div class="sun-disc"></div><div class="storefront"><div class="awning"></div><div class="store-window"><span></span><span></span></div><div class="store-door"></div></div>
+                  <span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
+                </div>
+                <p class="welcome-kicker">カウンターの準備ができました</p>
+                <h2>今日のお客様を<br>お呼びしましょう。</h2>
+                <p>どんな状況が待っているかは、呼んでからのお楽しみ。</p>
+                <button class="primary-button" id="startButton" type="button"><span>お客を呼ぶ</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></button>
+              </div>
+            </div>
+
+            <form class="reply-composer is-hidden" id="replyForm">
+              <label class="sr-only" for="replyInput">お客様への返事</label>
+              <textarea id="replyInput" rows="2" maxlength="1200" placeholder="お客様にどんな言葉をかけますか？"></textarea>
+              <div class="composer-footer">
+                <span class="composer-hint"><kbd>Enter</kbd> で送信 <span>·</span> <kbd>Shift + Enter</kbd> で改行</span>
+                <span class="character-count" id="characterCount">0 / 1200</span>
+                <button class="send-button" id="sendButton" type="submit" aria-label="返事を送る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Z"/><path d="M7 12h14"/></svg></button>
+              </div>
+            </form>
+            <div class="conversation-footnote"><span aria-hidden="true">♧</span> 登場するお客様やクレームはAIによるフィクションです。</div>
+          </section>
+
+          <aside class="customer-card" aria-label="お客様情報">
+            <div class="profile-topline"><span>VISITOR PROFILE</span><span class="profile-star" aria-hidden="true">✳</span></div>
+            <div class="profile-portrait" id="profilePortrait"><span class="portrait-sparkle">✦</span><span class="portrait-emoji" id="profileEmoji">☕</span><span class="portrait-floor"></span></div>
+            <div class="profile-name-wrap"><span class="profile-label">本日のお客様</span><h2 id="customerName">まだいません</h2><span class="personality-tag" id="customerType">お客を呼んでください</span></div>
+            <div class="profile-divider"></div>
+            <div class="profile-detail"><span class="detail-icon">⌂</span><div><span class="detail-label">お店の状況</span><p id="storeSituation">カウンターは静かです。次のお客様をお待ちしています。</p></div></div>
+            <div class="profile-detail complaint-detail"><span class="detail-icon">“</span><div><span class="detail-label">お申し出</span><p id="complaintText">どんなクレームが届くでしょう？</p></div></div>
+            <div class="profile-bottom"><span class="profile-bottom-dot"></span><span id="profileStatus">受付開始前</span></div>
+          </aside>
+        </div>
+
+        <div class="game-bottom">
+          <div class="bottom-tip"><span class="tip-icon">i</span><span>相手の気持ちに寄り添いながら、できることを一緒に探してみましょう。</span></div>
+          <button class="text-button is-hidden" id="nextCustomerButton" type="button">次のお客様へ <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>理不尽客対応窓口</span><span>接客に、たったひとつの正解はない。</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

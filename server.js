@@ -21,8 +21,21 @@ const MODELS = {
 const MODEL = MODELS[PROVIDER];
 
 let promptTemplate;
+let customerServicePrompts;
 try {
-    promptTemplate = fs.readFileSync('prompt.md', 'utf8');
+    const promptFile = fs.readFileSync('prompt.md', 'utf8');
+    promptTemplate = fs.readFileSync('quiz-prompt.md', 'utf8');
+    const scenarioMarker = '<!-- CUSTOMER_SERVICE_SCENARIO_PROMPT -->';
+    const replyMarker = '<!-- CUSTOMER_SERVICE_REPLY_PROMPT -->';
+    const scenarioIndex = promptFile.indexOf(scenarioMarker);
+    const replyIndex = promptFile.indexOf(replyMarker, scenarioIndex + scenarioMarker.length);
+    if (scenarioIndex < 0 || replyIndex < 0) {
+        throw new Error('Customer service prompt sections are missing from prompt.md');
+    }
+    customerServicePrompts = {
+        scenario: promptFile.slice(scenarioIndex + scenarioMarker.length, replyIndex).trim(),
+        reply: promptFile.slice(replyIndex + replyMarker.length).trim()
+    };
 } catch (error) {
     console.error('Error reading prompt.md:', error);
     process.exit(1);
@@ -36,6 +49,68 @@ app.get('/api/pages', (req, res) => {
     const files = fs.readdirSync('public')
         .filter(name => name.endsWith('.html') && name !== 'index.html');
     res.json(files);
+});
+
+// Customer service game: the OpenAI key stays on the server and is never sent to the browser.
+app.get('/api/customer-service/status', (req, res) => {
+    res.json({ ready: Boolean(process.env.OPENAI_API_KEY) });
+});
+
+app.post('/api/customer-service', async (req, res) => {
+    const { messages, promptType } = req.body || {};
+    const prompt = customerServicePrompts?.[promptType];
+    const validMessages = Array.isArray(messages)
+        && messages.length > 0
+        && messages.length <= 20
+        && Boolean(prompt)
+        && messages.every(message =>
+            message
+            && ['system', 'user', 'assistant'].includes(message.role)
+            && typeof message.content === 'string'
+            && message.content.length <= 12000
+        );
+
+    if (!validMessages) {
+        return res.status(400).json({ error: { message: '会話データの形式が正しくありません。' } });
+    }
+    if (!process.env.OPENAI_API_KEY) {
+        return res.status(503).json({ error: { message: 'サーバーにOpenAI APIキーが設定されていません。' } });
+    }
+
+    try {
+        const response = await fetch(OPENAI_API_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${process.env.OPENAI_API_KEY}`
+            },
+            body: JSON.stringify({
+                model: MODELS.openai,
+                messages: [{ role: 'system', content: prompt }, ...messages],
+                max_completion_tokens: 700,
+                response_format: { type: 'json_object' }
+            })
+        });
+
+        const payload = await response.json().catch(() => null);
+        if (!response.ok) {
+            return res.status(response.status).json({
+                error: { message: payload?.error?.message || 'AIへの接続に失敗しました。' }
+            });
+        }
+
+        const content = payload?.choices?.[0]?.message?.content;
+        const text = Array.isArray(content)
+            ? content.map(part => part.text || '').join('\n')
+            : content;
+        if (typeof text !== 'string') {
+            return res.status(502).json({ error: { message: 'AIから予期しない形式の応答がありました。' } });
+        }
+        return res.json({ content: text });
+    } catch (error) {
+        console.error('Customer service API error:', error.message);
+        return res.status(502).json({ error: { message: 'AIに接続できませんでした。時間をおいてもう一度お試しください。' } });
+    }
 });
 
 // 問題数の上限（過剰なリクエストでトークンを浪費しないようにする）
