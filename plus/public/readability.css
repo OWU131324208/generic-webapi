@@ -1,0 +1,116 @@
+/* Readability and customer expression updates */
+.connection{font-size:12px}
+.brand strong{font-size:15px}
+.brand small{font-size:9px}
+.intro .eyebrow{font-size:12px}
+.intro-text{font-size:14px;line-height:1.85}
+.intro-note p{font-size:12px}
+.desk-bar{min-height:60px}
+.case-name{font-size:13px}
+#roundLabel{font-size:12px}
+.satisfaction{font-size:11px}
+.satisfaction b{font-size:12px}
+.meter{width:120px;height:6px}
+.conversation-head{height:69px}
+.avatar-mini{width:38px;height:38px;font-size:21px}
+.person-mini strong{font-size:14px}
+.person-mini small{font-size:11px}
+.live{font-size:9px}
+.chat-log{height:430px;padding-top:25px;padding-bottom:25px}
+.chat-row{max-width:92%}
+.chat-avatar{width:32px;height:32px;flex-basis:32px;font-size:16px}
+.bubble-meta{font-size:10px}
+.chat-bubble{padding:12px 15px;font-size:15px;line-height:1.8}
+.welcome .eyebrow{font-size:11px}
+.welcome h2{font-size:23px}
+.welcome>p:not(.eyebrow){font-size:12px}
+.primary{font-size:13px}
+.composer textarea{min-height:58px;font-size:15px;line-height:1.8}
+.composer-foot{font-size:10px}
+.composer-foot kbd{font-size:9px}
+.action-button{padding:8px 11px;font-size:11px}
+.fiction-note{font-size:10px}
+.profile-overline{font-size:9px}
+.portrait{position:relative;width:94px;height:94px;font-size:49px}
+.face-mood{position:absolute;bottom:-7px;left:50%;padding:4px 9px;border:1px solid #e8e1d5;border-radius:20px;background:#fffefa;color:#6e7269;font-size:10px;white-space:nowrap;transform:translateX(-50%)}
+.profile-label{font-size:10px}
+.profile h2{font-size:21px}
+.personality{font-size:10px}
+.detail small{font-size:10px}
+.detail p{font-size:12px;line-height:1.75}
+.profile-status{font-size:10px}
+.desk-foot{font-size:11px}
+.text-button{font-size:12px}
+footer{font-size:10px}
+.result-kicker{font-size:10px}
+.result-title{font-size:23px}
+.ending-line{font-size:13px;line-height:1.8}
+.rating{padding:13px}
+.rating small{font-size:10px}
+.rating strong{font-size:20px}
+.rating em{font-size:10px}
+.skill-title{font-size:11px}
+.skill{grid-template-columns:78px 1fr 25px;font-size:10px}
+.skill b{font-size:10px}
+.review-line{font-size:12px;line-height:1.8}
+.coach b{font-size:10px}
+.coach p{font-size:11px;line-height:1.8}
+.review-loading{font-size:12px}
+
+@media(max-width:640px){
+  .connection{font-size:9px}
+  .brand strong{font-size:13px}
+  .brand small{font-size:8px}
+  .intro .eyebrow{font-size:10px}
+  .intro-text{font-size:12px}
+  .intro-note p{font-size:10px}
+  .desk-bar{min-height:56px}
+  .case-name{font-size:10px}
+  #roundLabel{font-size:9px}
+  .satisfaction{font-size:8px}
+  .satisfaction b{font-size:9px}
+  .meter{width:60px;height:5px}
+  .conversation{min-height:490px}
+  .conversation-head{height:62px}
+  .person-mini strong{font-size:12px}
+  .person-mini small{font-size:10px}
+  .live{font-size:8px}
+  .chat-log{height:405px;padding:18px 13px}
+  .chat-row{max-width:97%}
+  .chat-avatar{width:28px;height:28px;flex-basis:28px;font-size:14px}
+  .bubble-meta{font-size:9px}
+  .chat-bubble{padding:11px 12px;font-size:14px}
+  .welcome h2{font-size:20px}
+  .welcome>p:not(.eyebrow){font-size:11px}
+  .primary{font-size:12px}
+  .composer textarea{min-height:54px;font-size:14px}
+  .composer-foot{font-size:9px}
+  .action-button{padding:7px 8px;font-size:10px}
+  .fiction-note{font-size:9px}
+  .profile-overline{font-size:8px}
+  .portrait{width:74px;height:74px;margin-top:10px;font-size:39px}
+  .face-mood{font-size:9px}
+  .profile-label{font-size:9px}
+  .profile h2{font-size:16px}
+  .personality{font-size:9px}
+  .detail small{font-size:9px}
+  .detail p{font-size:11px}
+  .profile-status{font-size:9px}
+  .desk-foot{font-size:9px}
+  .text-button{font-size:10px}
+  footer{font-size:8px}
+  .result-kicker{font-size:9px}
+  .result-title{font-size:19px}
+  .ending-line{font-size:12px}
+  .rating{padding:9px}
+  .rating small{font-size:9px}
+  .rating strong{font-size:15px}
+  .rating em{font-size:9px}
+  .skill-title{font-size:10px}
+  .skill{grid-template-columns:68px 1fr 24px;font-size:9px}
+  .skill b{font-size:9px}
+  .review-line{font-size:11px}
+  .coach b{font-size:9px}
+  .coach p{font-size:10px}
+  .review-loading{font-size:11px}
+}

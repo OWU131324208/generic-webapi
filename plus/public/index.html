@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <meta name="description" content="理不尽なお客様への対応を練習するAI接客ロールプレイ。">
+  <title>理不尽客対応窓口 Plus</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="readability.css">
+  <link rel="stylesheet" href="features.css">
+  <script src="customer-portrait.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="理不尽客対応窓口 Plus">
+        <span class="brand-icon" aria-hidden="true">窓</span>
+        <span><strong>理不尽客対応窓口</strong><small>ROLEPLAY DESK · PLUS</small></span>
+      </a>
+      <div class="connection" id="connection"><i></i><span id="connectionText">接続確認中</span></div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">AI接客ロールプレイ <span>·</span> EPISODE <b id="episode">01</b></p>
+          <h1>正解はひとつ。<br><em>とは限らない。</em></h1>
+          <p class="intro-text">納得してもらう接客も、毅然とした線引きも。<br>あなたらしい対応で、今日のお客様に向き合おう。</p>
+        </div>
+        <aside class="intro-note"><span>★</span><p>お客様の満足度と<br>店員としての対応力は<br><strong>別々に評価</strong>します。</p></aside>
+      </section>
+
+      <section class="desk" aria-label="接客ロールプレイ">
+        <div class="desk-bar">
+          <div class="case-name"><span class="case-gem">✳</span><strong id="caseLabel">本日の対応記録</strong><span class="divider"></span><span id="roundLabel">待機中</span><span class="shift-counter" id="shiftCounter">シフト 0 / 3件</span></div>
+          <div class="satisfaction" aria-live="polite">
+            <span>お客様の納得度</span>
+            <div class="meter" role="progressbar" aria-label="お客様の納得度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><i id="meterFill"></i></div>
+            <b id="satisfaction">—</b>
+          </div>
+        </div>
+
+        <div class="desk-grid">
+          <section class="conversation" aria-label="お客様との会話">
+            <div class="conversation-head">
+              <div class="person-mini"><span class="avatar-mini" id="avatarMini" role="img" aria-label="お客様のイラスト"></span><span><strong id="customerMini">お客様</strong><small id="personalityMini">あなたの対応を待っています</small></span></div>
+              <span class="live"><i></i> LIVE</span>
+            </div>
+
+            <div class="chat-log" id="chatLog" aria-live="polite" aria-relevant="additions text">
+              <div class="welcome" id="welcome">
+                <div class="welcome-symbol" aria-hidden="true">☕</div>
+                <p class="eyebrow">カウンターの準備ができました</p>
+                <h2>今日のお客様を<br>お呼びしましょう。</h2>
+                <p>どんな状況が待っているかは、呼んでからのお楽しみ。</p>
+                <button class="primary" id="startButton" type="button">お客を呼ぶ <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <form class="composer hidden" id="replyForm">
+              <label class="sr-only" for="replyInput">お客様への返事</label>
+              <textarea id="replyInput" rows="2" maxlength="1200" placeholder="お客様にどんな言葉をかけますか？"></textarea>
+              <div class="composer-foot"><span><kbd>Enter</kbd> 送信 · <kbd>Shift + Enter</kbd> 改行</span><span id="charCount">0 / 1200</span><button class="send" id="sendButton" type="submit" aria-label="返事を送る">↑</button></div>
+              <div class="quick-actions">
+                <button class="action-button" id="managerButton" type="button">責任者を呼ぶ</button>
+                <button class="action-button end-action" id="closeButton" type="button">対応を終了する</button>
+              </div>
+            </form>
+            <p class="fiction-note">登場するお客様やクレームはAIによるフィクションです。</p>
+          </section>
+
+          <aside class="profile" aria-label="お客様情報">
+            <div class="profile-overline"><span>VISITOR PROFILE</span><span id="vipBadge" class="vip-badge hidden">重要来店</span><span>✳</span></div>
+            <div class="portrait"><div id="avatarLarge" class="portrait-art" role="img" aria-label="お客様のイラスト"></div><small id="faceMood" class="face-mood">受付前</small></div>
+            <p class="profile-label">本日のお客様</p>
+            <h2 id="customerName">まだいません</h2>
+            <p class="visitor-title hidden" id="visitorTitle"></p>
+            <span class="personality" id="personality">お客を呼んでください</span>
+            <hr>
+            <div class="detail"><span aria-hidden="true">⌂</span><div><small>お店の状況</small><p id="situation">カウンターは静かです。次のお客様をお待ちしています。</p></div></div>
+            <div class="detail complaint"><span aria-hidden="true">“</span><div><small>お申し出</small><p id="complaint">どんなクレームが届くでしょう？</p></div></div>
+            <div class="profile-status"><i></i><span id="profileStatus">受付開始前</span></div>
+          </aside>
+        </div>
+
+        <div class="desk-foot"><span id="shiftHint">相手の気持ちに寄り添いながら、できることを一緒に探してみましょう。</span><div class="shift-actions"><button class="text-button hidden" id="endShiftButton" type="button">シフトを締める</button><button class="text-button hidden" id="nextButton" type="button">次のお客様へ →</button></div></div>
+      </section>
+    </main>
+    <footer><span>理不尽客対応窓口 Plus</span><span>接客にも、いろいろな勝ち方がある。</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

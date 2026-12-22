@@ -1,0 +1,13 @@
+{
+  "name": "irifujin-desk-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "理不尽客対応窓口の複数プロンプト連携版",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2"
+  }
+}

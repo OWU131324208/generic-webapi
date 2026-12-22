@@ -1,0 +1,69 @@
+.portrait{width:112px;height:132px;overflow:visible;border-radius:0;background:transparent;font-size:initial}
+.portrait-art{width:100%;height:100%;overflow:hidden;border-radius:48% 48% 20% 20%;background:#eee5d6;box-shadow:0 8px 18px #252b2512}
+.portrait-art svg,.avatar-mini svg,.chat-avatar svg{display:block;width:100%;height:100%}
+.face-mood{z-index:1;bottom:-6px}
+.avatar-mini{overflow:hidden;padding:0;border:2px solid #fffefa;background:#f4eee4;box-shadow:0 1px 3px #252b2518}
+.chat-avatar{overflow:hidden;padding:0}
+.chat-row.player .chat-avatar{display:grid}
+.vip-badge{padding:3px 7px;border:1px solid #e7d6a8;border-radius:999px;background:#fff8e4;color:#8a6b2f!important;font:700 9px/1.2 sans-serif;letter-spacing:0}
+.visitor-title{margin:2px auto 6px;text-align:center;color:#8a6b2f;font-size:10px;font-weight:700}
+.verbal-skill{display:grid;grid-template-columns:1fr;gap:6px;margin-top:11px;padding:10px 11px;border:1px solid #f0e2d4;border-radius:7px;background:#fffaf4}
+.verbal-skill-heading{display:flex;align-items:center;justify-content:space-between;color:#80573d;font-size:9px}
+.verbal-skill-heading b{font:700 9px 'DM Mono',monospace}
+.verbal-skill .skill-track i{background:#bd8654}
+.verbal-skill small{color:#999084;font-size:8px;line-height:1.5}
+.shift-counter{padding:4px 7px;border-radius:14px;background:#f0f3ec;color:#677661;font-size:9px;white-space:nowrap}
+.shift-actions{display:flex;align-items:center;gap:17px}
+.shift-actions .text-button:first-child{color:#8a674d}
+.shift-entry{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #efede7}
+.shift-entry:last-child{border-bottom:0}
+.shift-entry-rank{color:#a18053;font:12px 'DM Mono',monospace}
+.shift-entry strong,.shift-entry small{display:block}
+.shift-entry strong{font-size:11px}
+.shift-entry small{margin-top:3px;color:#909087;font-size:9px}
+.shift-entry-score{color:var(--green);font:700 13px 'DM Mono',monospace}
+.shift-total{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.shift-total div{padding:10px 8px;border:1px solid #eeece4;border-radius:7px;background:#fff;text-align:center}
+.shift-total small,.shift-total strong{display:block}
+.shift-total small{color:#898b82;font-size:9px}
+.shift-total strong{margin-top:5px;color:var(--green);font-size:15px}
+.nickname-form{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin-top:14px;padding:12px;border-radius:8px;background:#f2f5ef}
+.nickname-form label{flex:1;min-width:150px;color:#74786e;font-size:10px}
+.nickname-form input{display:block;width:100%;margin-top:5px;padding:8px 9px;border:1px solid #dfe5dc;border-radius:5px;background:#fff;color:#333;font:inherit;font-size:12px}
+.nickname-form button{padding:9px 12px;border:0;border-radius:5px;background:var(--green);color:#fff;font-size:10px;font-weight:700}
+.leaderboard{margin-top:16px;padding-top:12px;border-top:1px solid #e7e9e1}
+.leaderboard h4{margin:0 0 7px;color:#53594f;font-size:12px}
+.leaderboard ol{margin:0;padding:0;list-style:none}
+.leaderboard li{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px solid #f0eee8;font-size:10px}
+.leaderboard li:first-child .leader-rank{color:#bc8745}
+.leaderboard li.is-you{border-radius:5px;background:#eef4eb}
+.leader-rank{color:#85877e;font:11px 'DM Mono',monospace}
+.leader-name{overflow:hidden;color:#5d6158;text-overflow:ellipsis;white-space:nowrap}
+.leader-score{color:var(--green);font:700 10px 'DM Mono',monospace}
+.leader-empty{margin:8px 0;color:#93948a;font-size:10px;line-height:1.7}
+.leader-note{margin:8px 0 0;color:#99998f;font-size:8px;line-height:1.6}
+
+@media(max-width:640px){
+  .shift-counter{display:none}
+  .portrait{width:83px;height:96px}
+  .face-mood{font-size:8px}
+  .shift-counter{padding:3px 5px;font-size:8px}
+  .shift-actions{gap:10px}
+  .shift-entry{grid-template-columns:27px 1fr auto;gap:7px;padding:8px 0}
+  .shift-entry strong{font-size:10px}
+  .shift-entry small{font-size:8px}
+  .shift-entry-score{font-size:11px}
+  .shift-total{gap:5px}
+  .shift-total{grid-template-columns:repeat(2,1fr)}
+  .shift-total div{padding:8px 5px}
+  .shift-total small{font-size:8px}
+  .shift-total strong{font-size:12px}
+  .nickname-form{padding:9px}
+  .nickname-form label{font-size:9px}
+  .nickname-form input{font-size:12px}
+  .nickname-form button{font-size:9px}
+  .desk-foot{align-items:flex-start;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  #shiftHint{flex:1;min-width:130px}
+  .leaderboard h4{font-size:11px}
+  .leaderboard li{font-size:9px}
+}
